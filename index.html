@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda Escolar</title>
+<style>
+:root{--blue:#2457d6;--navy:#172554;--bg:#f3f6fc;--text:#182230;--muted:#667085;--green:#168653}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(120deg,#173b9b,#3978ef);color:white;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#e4ebff}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.admin-btn{background:#17130b;color:#f3d58b;border:1px solid #b89445}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-grid>div{min-width:0}
+@media(max-width:600px){.admin-grid{grid-template-columns:1fr}}
+main{max-width:1050px;margin:28px auto;padding:0 18px}
+.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 8px 28px #19315b12;margin-bottom:20px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{margin:0 0 12px;font-size:21px}.muted{color:var(--muted);font-size:14px}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#eaf0ff;color:#2149ad}button.green{background:var(--green)}button:disabled{opacity:.4;cursor:not-allowed}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.tab{padding:18px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;color:var(--text);text-align:left}
+.tab strong{display:block;font-size:17px;margin:8px 0 4px}.tab span{color:var(--muted);font-size:13px}.tab.active{border:2px solid var(--blue);background:#f5f8ff}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0}
+.month{font-size:20px;font-weight:700}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.week div{text-align:center;color:var(--muted);font-weight:bold;padding:8px 0}
+.day{min-height:66px;border:1px solid #e6eaf1;border-radius:10px;background:#fff;color:var(--text);padding:8px;text-align:left;position:relative}
+.day:hover{border-color:var(--blue)}.day.selected{background:#eaf0ff;border:2px solid var(--blue);color:#173b9b}
+.day.today:after{content:"Hoy";position:absolute;right:6px;bottom:5px;font-size:10px;color:var(--blue)}
+.dot{width:7px;height:7px;border-radius:50%;background:#e59a24;display:inline-block;margin-left:4px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;margin:6px 0 13px;background:white}
+textarea{min-height:90px;resize:vertical}label{font-weight:700;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hidden{display:none!important}.event{border:1px solid #e6eaf1;border-radius:12px;padding:13px;margin:10px 0}
+.event h3{margin:0 0 5px;font-size:16px}.event p{margin:4px 0;color:#475467;white-space:pre-wrap}
+.notice{padding:12px;border-radius:10px;background:#fff7e6;color:#805500;font-size:13px;line-height:1.45}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){header h1{font-size:21px}.panel{padding:16px}.day{min-height:52px;padding:6px;font-size:13px}.week,.days{gap:4px}.row{grid-template-columns:1fr}.tabs{gap:8px}.tab{padding:13px}}
+
+/* Tema oscuro con detalles dorados y escudo de Valledupar */
+:root{--blue:#d5ad52;--navy:#080808;--bg:#050505;--text:#f5f5f5;--muted:#c2c2c2;--green:#b89445}
+body{background:#050505;color:#f5f5f5;position:relative}
+body:before{content:"";position:fixed;right:2%;bottom:2%;width:min(34vw,300px);height:min(54vw,480px);background:url("https://upload.wikimedia.org/wikipedia/commons/a/a7/Escudo_de_Valledupar.svg") center/contain no-repeat;opacity:.13;pointer-events:none;z-index:0}
+header{background:linear-gradient(120deg,#080808,#242016);border-bottom:2px solid #b89445;position:relative;z-index:1}
+main{position:relative;z-index:1}
+.panel{background:#111;border:1px solid #6f592d;box-shadow:0 8px 28px #0009}
+h2,.month{color:#f1d38a}
+.muted{color:#c2c2c2}
+.tab{background:#171717;color:#f5f5f5;border-color:#514326}
+.tab span{color:#c2c2c2}
+.tab.active{border:2px solid #c49a42;background:#282116}
+button{background:#b89445;color:#080808}
+button.secondary{background:#2a2418;color:#f2d58e;border:1px solid #8e7138}
+button.green{background:#b89445;color:#080808}
+input,textarea,select{background:#191919;color:#fff;border-color:#66532f}
+input::placeholder,textarea::placeholder{color:#aaa}
+.day{background:#191919;color:#fff;border-color:#4b4029}
+.day.selected{background:#3a2e17;border:2px solid #d5ad52;color:#ffe6a6}
+.day.today:after{color:#f1d38a}
+.week div{color:#d7c28f}
+.event{background:#181818;border-color:#66532f}
+.event p{color:#ddd}
+.notice{background:#2a2418;color:#f2d58e;border:1px solid #8e7138}
+footer{color:#aaa;position:relative;z-index:1}
+
+</style>
+</head>
+<body>
+<header>
+ <div><h1>📘 AGENDA ESCOLAR</h1><p>Organiza tus tareas, actividades y compromisos</p></div>
+ <div class="header-actions"><span>Calendario académico</span><button class="admin-btn" onclick="openAdmin()">⚙️ Administrador</button></div>
+</header>
+<main>
+ <section class="panel">
+  <h2>Bienvenido</h2>
+  <p class="muted">Selecciona tu espacio para consultar o registrar actividades.</p>
+  <div class="tabs">
+   <button class="tab active" id="studentTab" onclick="showRole('student')">🎓<strong>Estudiantes</strong><span>Consulta las actividades de cada día</span></button>
+   <button class="tab" id="teacherTab" onclick="showRole('teacher')">🧑‍🏫<strong>Profesores</strong><span>Ingresa con tu clave para agendar</span></button>
+  </div>
+  <div id="studentGradeBox">
+   <label for="studentGrade">Selecciona tu grado para consultar la agenda</label>
+   <select id="studentGrade" onchange="setStudentGrade()">
+    <option value="">-- Elige tu grado --</option>
+    <option value="Prejardín">Prejardín</option>
+    <option value="Jardín">Jardín</option>
+    <option value="Transición">Transición</option>
+    <option value="Primero">Primero</option>
+    <option value="Segundo">Segundo</option>
+    <option value="Tercero">Tercero</option>
+    <option value="Cuarto">Cuarto</option>
+    <option value="Quinto">Quinto</option>
+   </select>
+   <p class="muted">La agenda mostrará las actividades asignadas al grado que elijas.</p>
+  </div>
+  <div id="teacherLogin" class="hidden">
+   <label for="teacherKey">Clave de profesor</label>
+   <div class="row"><input id="teacherKey" type="password" placeholder="Escribe la clave"><button onclick="loginTeacher()">Ingresar</button></div>
+   <p class="muted">Clave de acceso para profesores.</p>
+  </div>
+  <div id="teacherStatus" class="hidden"><span class="muted">Sesión de profesor iniciada.</span> <button class="secondary" onclick="logoutTeacher()">Cerrar sesión</button></div>
+ </section>
+
+ <section class="panel">
+  <div class="topline"><div><h2>Calendario</h2><div class="muted">Elige una fecha para ver o agregar actividades.</div></div></div>
+  <div class="calendar-head">
+   <button class="secondary" onclick="changeMonth(-1)">‹ Anterior</button>
+   <div class="month" id="monthLabel"></div>
+   <button class="secondary" onclick="changeMonth(1)">Siguiente ›</button>
+  </div>
+  <div class="week"><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div></div>
+  <div class="days" id="calendar"></div>
+  <div class="topline" style="margin-top:16px">
+   <button class="secondary" onclick="moveDay(-1)">← Día anterior</button>
+   <b id="selectedDate"></b>
+   <button onclick="moveDay(1)">Día siguiente →</button>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2 id="agendaTitle">Actividades del día</h2>
+  <div id="events"></div>
+  <div id="emptyMessage" class="muted">No hay actividades registradas para esta fecha.</div>
+ </section>
+
+ <section class="panel hidden" id="adminLoginPanel">
+  <h2>Acceso de administrador</h2>
+  <p class="muted">Este espacio es exclusivo para personalizar la apariencia de la agenda.</p>
+  <label for="adminKey">Clave de administrador</label>
+  <div class="row"><input id="adminKey" type="password" placeholder="Escribe tu clave"><button onclick="loginAdmin()">Entrar</button></div>
+ </section>
+ <section class="panel hidden" id="adminPanel">
+  <div class="topline"><div><h2>Personalizar página</h2><p class="muted">Cambia el aspecto de la agenda y guarda tus preferencias.</p></div><button class="secondary" onclick="logoutAdmin()">Cerrar administrador</button></div>
+  <div class="admin-grid">
+   <div><label for="customTitle">Nombre de la página</label><input id="customTitle" maxlength="50" placeholder="AGENDA ESCOLAR"></div>
+   <div><label for="customSubtitle">Texto debajo del título</label><input id="customSubtitle" maxlength="100" placeholder="Organiza tus tareas y actividades"></div>
+   <div><label for="customAccent">Color de detalles y botones</label><input id="customAccent" type="color" value="#b89445"></div>
+   <div><label for="customBackground">Color de fondo</label><input id="customBackground" type="color" value="#050505"></div>
+   <div><label for="customPanel">Color de los paneles</label><input id="customPanel" type="color" value="#111111"></div>
+   <div><label for="customText">Color del texto</label><input id="customText" type="color" value="#f5f5f5"></div>
+   <div style="grid-column:1/-1"><label for="customLogo">Imagen decorativa (URL opcional)</label><input id="customLogo" type="url" placeholder="https://... (deja vacío para usar el escudo actual)"></div>
+  </div>
+  <button class="green" onclick="saveCustomization()">Guardar personalización</button>
+  <button class="secondary" onclick="resetCustomization()">Restaurar diseño original</button>
+  <p id="adminMessage" class="muted"></p>
+  <p class="notice">La clave 1507 protege este apartado solo dentro de este prototipo. Para publicarlo de forma segura se necesita autenticación en un servidor.</p>
+ </section>
+ <section class="panel hidden" id="createPanel">
+  <h2>Agendar una actividad</h2>
+  <p class="muted">La actividad quedará asociada a la fecha seleccionada.</p>
+  <label for="eventTitle">Título de la actividad</label><input id="eventTitle" placeholder="Ej. Entrega de trabajo">
+  <div class="row">
+   <div><label for="eventGrade">Grado</label>
+    <select id="eventGrade">
+     <option value="Prejardín">Prejardín</option>
+     <option value="Jardín">Jardín</option>
+     <option value="Transición">Transición</option>
+     <option value="Primero">Primero</option>
+     <option value="Segundo">Segundo</option>
+     <option value="Tercero">Tercero</option>
+     <option value="Cuarto">Cuarto</option>
+     <option value="Quinto">Quinto</option>
+    </select>
+   </div>
+   <div><label for="eventGroup">Estudiante o grupo</label><input id="eventGroup" placeholder="Ej. Grupo A o nombre del estudiante"></div>
+  </div>
+  <label for="eventSubject">Materia</label><input id="eventSubject" placeholder="Ej. Matemáticas">
+  <label for="eventDescription">Descripción</label><textarea id="eventDescription" placeholder="Escribe las instrucciones o detalles..."></textarea>
+  <button class="green" onclick="addEvent()">Guardar en la agenda</button>
+  <p id="saveMessage" class="muted"></p>
+ </section>
+ <div class="notice">Esta es una versión de demostración: guarda la información en este navegador. Para que todos los estudiantes vean los cambios desde sus propios dispositivos, hace falta conectar una base de datos y configurar un acceso seguro para profesores. La clave visible de demostración no debe usarse en una página publicada.</div>
+</main>
+<footer>Agenda Escolar · Prototipo · Escudo de Valledupar: <a style="color:#d5ad52" href="https://commons.wikimedia.org/wiki/File:Escudo_de_Valledupar.svg" target="_blank" rel="noopener">Wikimedia Commons (CC BY-SA 3.0)</a></footer>
+<script>
+const today=new Date(); let selected=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+let shownMonth=new Date(today.getFullYear(),today.getMonth(),1); let teacher=false; let admin=false;
+const customizationKey='agendaEscolarCustomization';
+let studentGrade=localStorage.getItem('agendaEscolarStudentGrade')||'';
+const storeKey='agendaEscolarDemoEvents';
+const getEvents=()=>JSON.parse(localStorage.getItem(storeKey)||'{}');
+const saveEvents=o=>localStorage.setItem(storeKey,JSON.stringify(o));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pretty=d=>d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function openAdmin(){
+ document.getElementById('adminLoginPanel').classList.remove('hidden');
+ document.getElementById('adminPanel').classList.add('hidden');
+ document.getElementById('adminKey').value='';
+ document.getElementById('adminLoginPanel').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function loginAdmin(){
+ if(document.getElementById('adminKey').value==='1507'){
+  admin=true;document.getElementById('adminLoginPanel').classList.add('hidden');
+  document.getElementById('adminPanel').classList.remove('hidden');loadCustomizationForm();
+  document.getElementById('adminPanel').scrollIntoView({behavior:'smooth',block:'center'});
+ }else alert('La clave de administrador no es correcta.');
+}
+function logoutAdmin(){admin=false;document.getElementById('adminPanel').classList.add('hidden');document.getElementById('adminLoginPanel').classList.add('hidden');}
+function loadCustomizationForm(){
+ if(!admin)return;
+ const c=JSON.parse(localStorage.getItem(customizationKey)||'{}');
+ document.getElementById('customTitle').value=c.title||'📘 AGENDA ESCOLAR';
+ document.getElementById('customSubtitle').value=c.subtitle||'Organiza tus tareas, actividades y compromisos';
+ document.getElementById('customAccent').value=c.accent||'#b89445';
+ document.getElementById('customBackground').value=c.background||'#050505';
+ document.getElementById('customPanel').value=c.panel||'#111111';
+ document.getElementById('customText').value=c.text||'#f5f5f5';
+ document.getElementById('customLogo').value=c.logo||'';
+}
+function saveCustomization(){
+ if(!admin)return;
+ const c={title:document.getElementById('customTitle').value.trim()||'AGENDA ESCOLAR',subtitle:document.getElementById('customSubtitle').value.trim(),accent:document.getElementById('customAccent').value,background:document.getElementById('customBackground').value,panel:document.getElementById('customPanel').value,text:document.getElementById('customText').value,logo:document.getElementById('customLogo').value.trim()};
+ localStorage.setItem(customizationKey,JSON.stringify(c));applyCustomization();document.getElementById('adminMessage').textContent='Personalización guardada en este navegador.';
+}
+function applyCustomization(){
+ const c=JSON.parse(localStorage.getItem(customizationKey)||'{}');
+ const h=document.querySelector('header h1'),p=document.querySelector('header p');
+ if(h)h.textContent=c.title||'📘 AGENDA ESCOLAR';if(p)p.textContent=c.subtitle||'Organiza tus tareas, actividades y compromisos';
+ if(c.accent){document.documentElement.style.setProperty('--blue',c.accent);document.documentElement.style.setProperty('--green',c.accent);document.querySelectorAll('button').forEach(b=>{if(!b.classList.contains('secondary')&&!b.classList.contains('admin-btn'))b.style.backgroundColor=c.accent;});}
+ if(c.background)document.body.style.backgroundColor=c.background;
+ if(c.text)document.body.style.color=c.text;
+ if(c.panel)document.querySelectorAll('.panel').forEach(el=>el.style.backgroundColor=c.panel);
+ if(c.logo){document.body.style.setProperty('--custom-logo',`url("${c.logo.replace(/"/g,'%22')}")`);document.body.style.setProperty('--custom-logo-opacity','.15');document.body.style.setProperty('--custom-logo-display','block');document.body.style.backgroundImage=`linear-gradient(#050505cc,#050505cc),url("${c.logo.replace(/"/g,'%22')}")`;document.body.style.backgroundPosition='center';document.body.style.backgroundSize='cover';}
+ else {document.body.style.backgroundImage='';}
+}
+function resetCustomization(){if(!admin)return;localStorage.removeItem(customizationKey);document.body.removeAttribute('style');document.documentElement.style.removeProperty('--blue');document.documentElement.style.removeProperty('--green');document.querySelectorAll('button').forEach(b=>b.style.removeProperty('background-color'));document.querySelectorAll('.panel').forEach(el=>el.style.removeProperty('background-color'));loadCustomizationForm();document.getElementById('adminMessage').textContent='Se restauró el diseño original.';applyCustomization();}
+function showRole(role){
+ document.getElementById('studentGradeBox').classList.toggle('hidden',role!=='student');
+ document.getElementById('studentTab').classList.toggle('active',role==='student');
+ document.getElementById('teacherTab').classList.toggle('active',role==='teacher');
+ document.getElementById('teacherLogin').classList.toggle('hidden',role!=='teacher'||teacher);
+ if(role==='student'){teacher=false;document.getElementById('teacherStatus').classList.add('hidden');document.getElementById('createPanel').classList.add('hidden');render();}
+}
+function setStudentGrade(){
+ studentGrade=document.getElementById('studentGrade').value;
+ if(studentGrade){localStorage.setItem('agendaEscolarStudentGrade',studentGrade);}
+ else{localStorage.removeItem('agendaEscolarStudentGrade');}
+ render();
+}
+function loginTeacher(){
+ if(document.getElementById('teacherKey').value==='0109'){
+  teacher=true;document.getElementById('teacherLogin').classList.add('hidden');document.getElementById('teacherStatus').classList.remove('hidden');document.getElementById('createPanel').classList.remove('hidden');render();
+ }else alert('La clave no es correcta.');
+}
+function logoutTeacher(){teacher=false;document.getElementById('teacherStatus').classList.add('hidden');document.getElementById('createPanel').classList.add('hidden');document.getElementById('teacherLogin').classList.remove('hidden');document.getElementById('teacherKey').value='';showRole('student');}
+function render(){
+ document.getElementById('monthLabel').textContent=shownMonth.toLocaleDateString('es-CO',{month:'long',year:'numeric'});
+ const first=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1);
+ const offset=(first.getDay()+6)%7; const total=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,0).getDate();
+ const events=getEvents(),cal=document.getElementById('calendar');cal.innerHTML='';
+ const gradePicker=document.getElementById('studentGrade');
+ if(gradePicker){gradePicker.value=studentGrade;}
+ for(let i=0;i<offset;i++){const blank=document.createElement('div');cal.appendChild(blank);}
+ for(let n=1;n<=total;n++){
+  const d=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),n),b=document.createElement('button');b.className='day';
+  if(key(d)===key(selected))b.classList.add('selected');if(key(d)===key(today))b.classList.add('today');
+  b.textContent=n;if((events[key(d)]||[]).length){const dot=document.createElement('span');dot.className='dot';b.appendChild(dot);}
+  b.onclick=()=>{selected=d;render();};cal.appendChild(b);
+ }
+ document.getElementById('selectedDate').textContent=pretty(selected);
+ document.getElementById('agendaTitle').textContent='Actividades del día';
+ const list=document.getElementById('events');list.innerHTML='';
+ const allItems=events[key(selected)]||[];
+ const items=teacher ? allItems : (studentGrade ? allItems.filter(e=>e.grade===studentGrade) : []);
+ document.getElementById('emptyMessage').classList.toggle('hidden',items.length>0);
+ if(!teacher && !studentGrade){document.getElementById('emptyMessage').textContent='Primero selecciona tu grado para consultar las actividades.';}
+ else{document.getElementById('emptyMessage').textContent='No hay actividades registradas para este grado y fecha.';}
+ items.forEach(e=>{const div=document.createElement('div');div.className='event';
+  const h=document.createElement('h3');h.textContent=e.title;div.appendChild(h);
+  const meta=document.createElement('p');meta.textContent=[e.grade,e.group,e.subject].filter(Boolean).join(' · ');div.appendChild(meta);
+  const desc=document.createElement('p');desc.textContent=e.description;div.appendChild(desc);
+  list.appendChild(div);
+ });
+ document.getElementById('createPanel').classList.toggle('hidden',!teacher);
+}
+function changeMonth(n){shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+n,1);selected=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1);render();}
+function moveDay(n){selected.setDate(selected.getDate()+n);shownMonth=new Date(selected.getFullYear(),selected.getMonth(),1);render();}
+function addEvent(){
+ const title=document.getElementById('eventTitle').value.trim();if(!title){alert('Escribe el título de la actividad.');return;}
+ const all=getEvents(),k=key(selected);all[k]=all[k]||[];
+ all[k].push({title,grade:document.getElementById('eventGrade').value,group:document.getElementById('eventGroup').value.trim(),subject:document.getElementById('eventSubject').value.trim(),description:document.getElementById('eventDescription').value.trim()});
+ saveEvents(all);['eventTitle','eventGroup','eventSubject','eventDescription'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('saveMessage').textContent='Actividad guardada en este navegador.';render();
+}
+document.getElementById('studentGrade').value=studentGrade;
+applyCustomization();
+render();
+</script>
+</body>
+</html>
