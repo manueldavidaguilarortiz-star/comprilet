@@ -76,22 +76,27 @@ footer{color:#4b5563}
 @media(max-width:700px){header{padding:20px 16px 70px}.header-actions{top:auto;bottom:12px;right:50%;transform:translateX(50%)}.tabs{grid-template-columns:1fr}.welcome{line-height:1.25}.school-motto{margin-top:-5px}}
 
 
-/* Escudo oficial de Valledupar como marca de agua decorativa.
-   Imagen publicada en el portal del Concejo Municipal de Valledupar. */
-body::before{
+/* Escudo oficial junto al encabezado institucional */
+header{position:relative;z-index:1}
+header>div:first-child{display:flex;align-items:center;gap:18px;text-align:left}
+header>div:first-child::before{
  content:"";
- position:fixed;
- inset:0;
- z-index:0;
- pointer-events:none;
+ display:block;
+ flex:0 0 86px;
+ width:86px;
+ height:86px;
  background-image:url("https://concejodevalledupar.gov.co/wp-content/uploads/2021/05/LOGO-CONCEJO-NUEVO-2copia.png");
  background-repeat:no-repeat;
- background-position:center center;
- background-size:auto min(68vh,560px);
- opacity:.14;
+ background-position:center;
+ background-size:contain;
 }
-header,main,footer{position:relative;z-index:1}
-.panel{background-color:rgba(255,255,255,.90)}
+main,footer{position:relative;z-index:1}
+@media(max-width:700px){
+ header>div:first-child{gap:10px}
+ header>div:first-child::before{flex-basis:58px;width:58px;height:58px}
+ header h1{font-size:clamp(18px,5vw,25px)}
+ header p{font-size:14px}
+}
 
 </style>
 </head>
