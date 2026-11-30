@@ -157,6 +157,11 @@ footer{color:#4b5563}
   <button class="secondary" onclick="resetCustomization()">Restaurar diseño original</button>
   <p id="adminMessage" class="muted"></p>
   <p class="notice">La clave 1507 protege este apartado solo dentro de este prototipo. Para publicarlo de forma segura se necesita autenticación en un servidor.</p>
+  <hr style="border:0;border-top:1px solid #b8d2ff;margin:22px 0">
+  <h2>Administrar actividades de los profesores</h2>
+  <p class="muted">Aquí puedes revisar y borrar las actividades que hayan publicado los profesores.</p>
+  <div id="adminEventsList"></div>
+  <p id="adminEventsEmpty" class="muted">Todavía no hay actividades publicadas.</p>
  </section>
  <section class="panel hidden" id="createPanel">
   <h2>Agendar una actividad</h2>
@@ -206,10 +211,38 @@ function loginAdmin(){
  if(document.getElementById('adminKey').value==='1507'){
   admin=true;document.getElementById('adminLoginPanel').classList.add('hidden');
   document.getElementById('adminPanel').classList.remove('hidden');loadCustomizationForm();
+  renderAdminEvents();
   document.getElementById('adminPanel').scrollIntoView({behavior:'smooth',block:'center'});
  }else alert('La clave de administrador no es correcta.');
 }
 function logoutAdmin(){admin=false;document.getElementById('adminPanel').classList.add('hidden');document.getElementById('adminLoginPanel').classList.add('hidden');}
+function renderAdminEvents(){
+ if(!admin)return;
+ const list=document.getElementById('adminEventsList');
+ const empty=document.getElementById('adminEventsEmpty');
+ if(!list||!empty)return;
+ list.innerHTML='';
+ const all=getEvents();
+ const entries=Object.keys(all).sort().flatMap(date=>(all[date]||[]).map((event,index)=>({date,event,index})));
+ empty.classList.toggle('hidden',entries.length>0);
+ entries.forEach(({date,event,index})=>{
+  const card=document.createElement('div');card.className='event';
+  const heading=document.createElement('h3');heading.textContent=event.title||'Actividad sin título';card.appendChild(heading);
+  const info=document.createElement('p');info.textContent=[date,event.grade,event.group,event.subject].filter(Boolean).join(' · ');card.appendChild(info);
+  if(event.description){const desc=document.createElement('p');desc.textContent=event.description;card.appendChild(desc);}
+  const actions=document.createElement('div');actions.className='event-actions';
+  const remove=document.createElement('button');remove.type='button';remove.className='delete-event';remove.textContent='Borrar actividad';
+  remove.onclick=()=>adminDeleteEvent(date,index);actions.appendChild(remove);
+  card.appendChild(actions);list.appendChild(card);
+ });
+}
+function adminDeleteEvent(date,index){
+ if(!admin)return;
+ if(!confirm('¿Seguro que deseas borrar esta actividad? Esta acción no se puede deshacer.'))return;
+ const all=getEvents();if(!all[date])return;
+ all[date].splice(index,1);if(!all[date].length)delete all[date];
+ saveEvents(all);render();renderAdminEvents();
+}
 function loadCustomizationForm(){
  if(!admin)return;
  const c=JSON.parse(localStorage.getItem(customizationKey)||'{}');
