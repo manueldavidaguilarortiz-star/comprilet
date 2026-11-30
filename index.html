@@ -75,6 +75,23 @@ footer{color:#4b5563}
 .school-motto{text-align:center;margin:-10px auto 16px;padding:8px 16px;max-width:600px;border:1px solid #8bb8ff;border-radius:999px;background:#e5efff;color:#0647b5;font-weight:800;font-size:18px}
 @media(max-width:700px){header{padding:20px 16px 70px}.header-actions{top:auto;bottom:12px;right:50%;transform:translateX(50%)}.tabs{grid-template-columns:1fr}.welcome{line-height:1.25}.school-motto{margin-top:-5px}}
 
+
+/* Escudo de Valledupar como marca de agua decorativa.
+   Imagen: Wikimedia Commons, Escudo_de_Valledupar.svg (CC BY-SA 3.0). */
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Escudo_de_Valledupar.svg");
+ background-repeat:no-repeat;
+ background-position:center center;
+ background-size:auto min(68vh,560px);
+ opacity:.09;
+}
+header,main,footer{position:relative;z-index:1}
+
 </style>
 </head>
 <body>
@@ -189,7 +206,7 @@ footer{color:#4b5563}
  </section>
  <div class="notice">Nota: esta versión guarda la información en este navegador. Para que todos los estudiantes vean los cambios desde sus propios dispositivos, hace falta conectar una base de datos y configurar un acceso seguro para profesores. La clave visible de demostración no debe usarse en una página publicada.</div>
 </main>
-<footer>Agenda Escolar · Colegio COMPRILET</footer>
+<footer>Agenda Escolar · Colegio COMPRILET<br><span class="muted">Escudo de Valledupar: BrCaLeTo · Wikimedia Commons · CC BY-SA 3.0</span></footer>
 <script>
 const today=new Date(); let selected=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 let shownMonth=new Date(today.getFullYear(),today.getMonth(),1); let teacher=false; let admin=false;
