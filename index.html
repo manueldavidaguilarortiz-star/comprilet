@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agenda Escolar</title>
+<title>Agenda Escolar | Colegio COMPRILET</title>
 <style>
 :root{--blue:#2457d6;--navy:#172554;--bg:#f3f6fc;--text:#182230;--muted:#667085;--green:#168653}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
@@ -37,46 +37,59 @@ textarea{min-height:90px;resize:vertical}label{font-weight:700;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:600px){header h1{font-size:21px}.panel{padding:16px}.day{min-height:52px;padding:6px;font-size:13px}.week,.days{gap:4px}.row{grid-template-columns:1fr}.tabs{gap:8px}.tab{padding:13px}}
 
-/* Tema oscuro con detalles dorados y escudo de Valledupar */
-:root{--blue:#d5ad52;--navy:#080808;--bg:#050505;--text:#f5f5f5;--muted:#c2c2c2;--green:#b89445}
-body{background:#050505;color:#f5f5f5;position:relative}
-body:before{content:"";position:fixed;right:2%;bottom:2%;width:min(34vw,300px);height:min(54vw,480px);background:url("https://upload.wikimedia.org/wikipedia/commons/a/a7/Escudo_de_Valledupar.svg") center/contain no-repeat;opacity:.13;pointer-events:none;z-index:0}
-header{background:linear-gradient(120deg,#080808,#242016);border-bottom:2px solid #b89445;position:relative;z-index:1}
-main{position:relative;z-index:1}
-.panel{background:#111;border:1px solid #6f592d;box-shadow:0 8px 28px #0009}
-h2,.month{color:#f1d38a}
-.muted{color:#c2c2c2}
-.tab{background:#171717;color:#f5f5f5;border-color:#514326}
-.tab span{color:#c2c2c2}
-.tab.active{border:2px solid #c49a42;background:#282116}
-button{background:#b89445;color:#080808}
-button.secondary{background:#2a2418;color:#f2d58e;border:1px solid #8e7138}
-button.green{background:#b89445;color:#080808}
-input,textarea,select{background:#191919;color:#fff;border-color:#66532f}
-input::placeholder,textarea::placeholder{color:#aaa}
-.day{background:#191919;color:#fff;border-color:#4b4029}
-.day.selected{background:#3a2e17;border:2px solid #d5ad52;color:#ffe6a6}
-.day.today:after{color:#f1d38a}
-.week div{color:#d7c28f}
-.event{background:#181818;border-color:#66532f}
-.event p{color:#ddd}
-.notice{background:#2a2418;color:#f2d58e;border:1px solid #8e7138}
-footer{color:#aaa;position:relative;z-index:1}
+
+/* Diseño institucional COMPRILET: blanco y azul rey */
+:root{--blue:#0757d8;--navy:#0647b5;--bg:#ffffff;--text:#111827;--muted:#4b5563;--green:#0757d8}
+body{background:#fff;color:#111827}
+header{background:#0757d8;color:#fff;border-bottom:0;border-radius:0 0 18px 18px;padding:25px 5%;display:flex;justify-content:center;text-align:center;position:relative}
+header h1{margin:0;font-size:clamp(25px,4vw,38px);font-weight:800;letter-spacing:.5px;color:#fff}
+header p{margin:5px 0 0;color:#fff;font-size:clamp(16px,2.2vw,22px);font-weight:700}
+.header-actions{position:absolute;right:5%;top:50%;transform:translateY(-50%)}
+.header-actions>span{display:none}
+.admin-btn{background:#fff;color:#0647b5;border:1px solid #fff}
+main{max-width:1250px;margin:24px auto;padding:0 18px}
+.panel{background:#fff;border:1px solid #8bb8ff;border-radius:13px;box-shadow:0 2px 8px #0757d812;margin-bottom:18px}
+h2,.month{color:#111827}
+.muted{color:#4b5563}
+.tab{background:#e5efff;color:#111827;border:1px solid #6da5ff;border-radius:12px;text-align:center}
+.tab strong{font-size:20px}
+.tab span{color:#374151}
+.tab.active{border:2px solid #0757d8;background:#d9e8ff}
+button{background:#0757d8;color:#fff;border-radius:9px}
+button.secondary{background:#e5efff;color:#0647b5;border:1px solid #9bc1ff}
+button.green{background:#0757d8;color:#fff}
+input,textarea,select{background:#fff;color:#111827;border:1px solid #b7c8e3}
+input::placeholder,textarea::placeholder{color:#6b7280}
+.day{background:#fff;color:#111827;border:1px solid #d1d9e6}
+.day.selected{background:#dbeafe;border:2px solid #0757d8;color:#073b91}
+.day.today:after{color:#0757d8}
+.week div{color:#111827;background:#e5efff;border:1px solid #b8d2ff}
+.event{background:#fff;border:1px solid #b8d2ff}
+.event p{color:#374151}
+.notice{background:#eff6ff;color:#17458f;border:1px solid #9bc1ff}
+footer{color:#4b5563}
+.event-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.event-actions button{padding:7px 11px;font-size:13px}
+.event-actions .delete-event{background:#fff;color:#b42318;border:1px solid #f2a6a0}
+.welcome{text-align:center;font-size:clamp(20px,2.5vw,28px);font-weight:800;margin:0 0 16px;color:#111827}
+.school-motto{text-align:center;margin:-10px auto 16px;padding:8px 16px;max-width:600px;border:1px solid #8bb8ff;border-radius:999px;background:#e5efff;color:#0647b5;font-weight:800;font-size:18px}
+@media(max-width:700px){header{padding:20px 16px 70px}.header-actions{top:auto;bottom:12px;right:50%;transform:translateX(50%)}.tabs{grid-template-columns:1fr}.welcome{line-height:1.25}.school-motto{margin-top:-5px}}
 
 </style>
 </head>
 <body>
 <header>
- <div><h1>📘 AGENDA ESCOLAR</h1><p>Organiza tus tareas, actividades y compromisos</p></div>
- <div class="header-actions"><span>Calendario académico</span><button class="admin-btn" onclick="openAdmin()">⚙️ Administrador</button></div>
+ <div><h1>AGENDA ESCOLAR</h1><p>COLEGIO COMPRILET</p></div>
+ <div class="header-actions"><button class="admin-btn" onclick="openAdmin()">Administrador</button></div>
 </header>
 <main>
  <section class="panel">
-  <h2>Bienvenido</h2>
-  <p class="muted">Selecciona tu espacio para consultar o registrar actividades.</p>
+  <div class="school-motto">Vencemos la ignorancia</div>
+  <h2 class="welcome">Bienvenidos, padres de familia y estudiantes</h2>
+  <p class="muted" style="text-align:center">Selecciona tu espacio para consultar o registrar actividades.</p>
   <div class="tabs">
-   <button class="tab active" id="studentTab" onclick="showRole('student')">🎓<strong>Estudiantes</strong><span>Consulta las actividades de cada día</span></button>
-   <button class="tab" id="teacherTab" onclick="showRole('teacher')">🧑‍🏫<strong>Profesores</strong><span>Ingresa con tu clave para agendar</span></button>
+   <button class="tab active" id="studentTab" onclick="showRole('student')"><strong>Estudiantes</strong><span>Consulta las actividades de cada día</span></button>
+   <button class="tab" id="teacherTab" onclick="showRole('teacher')"><strong>Profesores</strong><span>Ingresa con tu clave para agendar</span></button>
   </div>
   <div id="studentGradeBox">
    <label for="studentGrade">Selecciona tu grado para consultar la agenda</label>
@@ -133,12 +146,12 @@ footer{color:#aaa;position:relative;z-index:1}
   <div class="topline"><div><h2>Personalizar página</h2><p class="muted">Cambia el aspecto de la agenda y guarda tus preferencias.</p></div><button class="secondary" onclick="logoutAdmin()">Cerrar administrador</button></div>
   <div class="admin-grid">
    <div><label for="customTitle">Nombre de la página</label><input id="customTitle" maxlength="50" placeholder="AGENDA ESCOLAR"></div>
-   <div><label for="customSubtitle">Texto debajo del título</label><input id="customSubtitle" maxlength="100" placeholder="Organiza tus tareas y actividades"></div>
-   <div><label for="customAccent">Color de detalles y botones</label><input id="customAccent" type="color" value="#b89445"></div>
-   <div><label for="customBackground">Color de fondo</label><input id="customBackground" type="color" value="#050505"></div>
-   <div><label for="customPanel">Color de los paneles</label><input id="customPanel" type="color" value="#111111"></div>
-   <div><label for="customText">Color del texto</label><input id="customText" type="color" value="#f5f5f5"></div>
-   <div style="grid-column:1/-1"><label for="customLogo">Imagen decorativa (URL opcional)</label><input id="customLogo" type="url" placeholder="https://... (deja vacío para usar el escudo actual)"></div>
+   <div><label for="customSubtitle">Texto debajo del título</label><input id="customSubtitle" maxlength="100" placeholder="COLEGIO COMPRILET"></div>
+   <div><label for="customAccent">Color de detalles y botones</label><input id="customAccent" type="color" value="#0757d8"></div>
+   <div><label for="customBackground">Color de fondo</label><input id="customBackground" type="color" value="#ffffff"></div>
+   <div><label for="customPanel">Color de los paneles</label><input id="customPanel" type="color" value="#e5efff"></div>
+   <div><label for="customText">Color del texto</label><input id="customText" type="color" value="#111827"></div>
+   <div style="grid-column:1/-1"><label for="customLogo">Imagen decorativa (URL opcional)</label><input id="customLogo" type="url" placeholder="https://... (opcional)"></div>
   </div>
   <button class="green" onclick="saveCustomization()">Guardar personalización</button>
   <button class="secondary" onclick="resetCustomization()">Restaurar diseño original</button>
@@ -169,9 +182,9 @@ footer{color:#aaa;position:relative;z-index:1}
   <button class="green" onclick="addEvent()">Guardar en la agenda</button>
   <p id="saveMessage" class="muted"></p>
  </section>
- <div class="notice">Esta es una versión de demostración: guarda la información en este navegador. Para que todos los estudiantes vean los cambios desde sus propios dispositivos, hace falta conectar una base de datos y configurar un acceso seguro para profesores. La clave visible de demostración no debe usarse en una página publicada.</div>
+ <div class="notice">Nota: esta versión guarda la información en este navegador. Para que todos los estudiantes vean los cambios desde sus propios dispositivos, hace falta conectar una base de datos y configurar un acceso seguro para profesores. La clave visible de demostración no debe usarse en una página publicada.</div>
 </main>
-<footer>Agenda Escolar · Prototipo · Escudo de Valledupar: <a style="color:#d5ad52" href="https://commons.wikimedia.org/wiki/File:Escudo_de_Valledupar.svg" target="_blank" rel="noopener">Wikimedia Commons (CC BY-SA 3.0)</a></footer>
+<footer>Agenda Escolar · Colegio COMPRILET</footer>
 <script>
 const today=new Date(); let selected=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 let shownMonth=new Date(today.getFullYear(),today.getMonth(),1); let teacher=false; let admin=false;
@@ -200,12 +213,12 @@ function logoutAdmin(){admin=false;document.getElementById('adminPanel').classLi
 function loadCustomizationForm(){
  if(!admin)return;
  const c=JSON.parse(localStorage.getItem(customizationKey)||'{}');
- document.getElementById('customTitle').value=c.title||'📘 AGENDA ESCOLAR';
- document.getElementById('customSubtitle').value=c.subtitle||'Organiza tus tareas, actividades y compromisos';
- document.getElementById('customAccent').value=c.accent||'#b89445';
- document.getElementById('customBackground').value=c.background||'#050505';
- document.getElementById('customPanel').value=c.panel||'#111111';
- document.getElementById('customText').value=c.text||'#f5f5f5';
+ document.getElementById('customTitle').value=c.title||'AGENDA ESCOLAR';
+ document.getElementById('customSubtitle').value=c.subtitle||'COLEGIO COMPRILET';
+ document.getElementById('customAccent').value=c.accent||'#0757d8';
+ document.getElementById('customBackground').value=c.background||'#ffffff';
+ document.getElementById('customPanel').value=c.panel||'#e5efff';
+ document.getElementById('customText').value=c.text||'#111827';
  document.getElementById('customLogo').value=c.logo||'';
 }
 function saveCustomization(){
@@ -216,7 +229,7 @@ function saveCustomization(){
 function applyCustomization(){
  const c=JSON.parse(localStorage.getItem(customizationKey)||'{}');
  const h=document.querySelector('header h1'),p=document.querySelector('header p');
- if(h)h.textContent=c.title||'📘 AGENDA ESCOLAR';if(p)p.textContent=c.subtitle||'Organiza tus tareas, actividades y compromisos';
+ if(h)h.textContent=c.title||'AGENDA ESCOLAR';if(p)p.textContent=c.subtitle||'Organiza tus tareas, actividades y compromisos';
  if(c.accent){document.documentElement.style.setProperty('--blue',c.accent);document.documentElement.style.setProperty('--green',c.accent);document.querySelectorAll('button').forEach(b=>{if(!b.classList.contains('secondary')&&!b.classList.contains('admin-btn'))b.style.backgroundColor=c.accent;});}
  if(c.background)document.body.style.backgroundColor=c.background;
  if(c.text)document.body.style.color=c.text;
@@ -262,7 +275,7 @@ function render(){
  document.getElementById('agendaTitle').textContent='Actividades del día';
  const list=document.getElementById('events');list.innerHTML='';
  const allItems=events[key(selected)]||[];
- const items=teacher ? allItems : (studentGrade ? allItems.filter(e=>e.grade===studentGrade) : []);
+ const items=teacher ? allItems.map((e,i)=>({...e,_index:i})) : (studentGrade ? allItems.filter(e=>e.grade===studentGrade) : []);
  document.getElementById('emptyMessage').classList.toggle('hidden',items.length>0);
  if(!teacher && !studentGrade){document.getElementById('emptyMessage').textContent='Primero selecciona tu grado para consultar las actividades.';}
  else{document.getElementById('emptyMessage').textContent='No hay actividades registradas para este grado y fecha.';}
@@ -270,10 +283,35 @@ function render(){
   const h=document.createElement('h3');h.textContent=e.title;div.appendChild(h);
   const meta=document.createElement('p');meta.textContent=[e.grade,e.group,e.subject].filter(Boolean).join(' · ');div.appendChild(meta);
   const desc=document.createElement('p');desc.textContent=e.description;div.appendChild(desc);
+  if(teacher){
+   const actions=document.createElement('div');actions.className='event-actions';
+   const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Editar';edit.onclick=()=>editEvent(key(selected),e._index);actions.appendChild(edit);
+   const del=document.createElement('button');del.type='button';del.className='delete-event';del.textContent='Eliminar';del.onclick=()=>deleteEvent(key(selected),e._index);actions.appendChild(del);
+   div.appendChild(actions);
+  }
   list.appendChild(div);
  });
  document.getElementById('createPanel').classList.toggle('hidden',!teacher);
 }
+
+function editEvent(dateKey,index){
+ if(!teacher)return;
+ const all=getEvents(),item=(all[dateKey]||[])[index];if(!item)return;
+ const title=prompt('Título de la actividad:',item.title);if(title===null)return;
+ const subject=prompt('Materia:',item.subject||'');if(subject===null)return;
+ const group=prompt('Estudiante o grupo:',item.group||'');if(group===null)return;
+ const description=prompt('Descripción:',item.description||'');if(description===null)return;
+ item.title=title.trim()||item.title;item.subject=subject.trim();item.group=group.trim();item.description=description.trim();
+ saveEvents(all);render();
+}
+function deleteEvent(dateKey,index){
+ if(!teacher)return;
+ if(!confirm('¿Seguro que deseas eliminar esta actividad?'))return;
+ const all=getEvents();if(!all[dateKey])return;
+ all[dateKey].splice(index,1);if(!all[dateKey].length)delete all[dateKey];
+ saveEvents(all);render();
+}
+
 function changeMonth(n){shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+n,1);selected=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1);render();}
 function moveDay(n){selected.setDate(selected.getDate()+n);shownMonth=new Date(selected.getFullYear(),selected.getMonth(),1);render();}
 function addEvent(){
